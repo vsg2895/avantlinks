@@ -373,7 +373,16 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             the only band treatment this design has. Not a full-bleed colour
             strip: the footer directly beneath it is already a full-bleed
             block of ink, and two bands touching would read as one confused
-            one. */}
+            one.
+
+            THE AIR BENEATH THE CARD IS THE FOOTER'S `mt`, not this section's
+            `mb` — the same place its three clones keep it. Every section on
+            this site pads only at the TOP and leaves the next element to open
+            the gap, so a bottom margin here would be the one exception to that
+            rule; and the footer needs the gap whether or not this band renders
+            above it. Without it the card's bottom edge sat flush on the ink
+            and the two read as one block, which is exactly what the note
+            above says must not happen. */}
         {SUBSCRIBE_ENABLED && (
           <section className="mt-[96px] px-5" aria-label="Newsletter">
             <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-8 rounded-[20px] border border-line bg-paper px-6 py-11 sm:px-11 min-[90rem]:max-w-[1240px]">
@@ -399,7 +408,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             boundary that needs no help. This is also the only dark surface on
             the site, and the one place the pale cyan #7FCAD2 is allowed — at
             9.26:1 on the ink, against 1.44 on white. */}
-        <footer className="relative bg-navy text-night-muted">
+        <footer className="relative mt-[96px] bg-navy text-night-muted">
           <div className="relative mx-auto max-w-[1160px] px-5 pb-7 pt-14 min-[90rem]:max-w-[1240px]">
             <div className="flex flex-wrap justify-between gap-10">
               <div className="max-w-[360px] flex-[1_1_260px]">
