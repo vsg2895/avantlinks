@@ -309,6 +309,11 @@ export const COPY = {
     title: 'The weekly casino brief.',
     subtitle: 'New casino reviews, the best bonuses we found, and ranking changes — one short email.',
     placeholder: 'you@example.com',
+    // The field's ACCESSIBLE NAME, separate from the placeholder above. A
+    // placeholder is NOT a label: it disappears on the first keystroke, so
+    // this is the only name the field has once somebody starts typing — and
+    // it should name the field, not do the selling the placeholder does.
+    emailLabel: 'Email address',
     button: 'Subscribe',
     // The two halves of the line in the HEADER STRIP — the mockup's own
     // newsletter band, which it puts directly under the header. The lead is
