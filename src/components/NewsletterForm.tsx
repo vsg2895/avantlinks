@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { collectDeviceReport } from '@/lib/deviceReport'
 import { COPY } from '@/constants/copy'
-import CountrySelect from '@/components/CountrySelect'
+import CountrySelect, { PICKER_PAD } from '@/components/CountrySelect'
 import { useSiteCopy } from '@/components/SiteCopy'
 import { useToast } from '@/components/ToastProvider'
 import { isValidEmail } from '@/lib/email'
@@ -185,52 +185,55 @@ export default function NewsletterForm({
               pointerEvents: 'none',
             }}
           />
-          {/* The country picker: optional, preselected from the visitor's own
-              address, and sitting before the field so it can be ignored without
-              being in the way of the one thing the form needs. It inherits this
-              form's own text colour rather than carrying one of its own. */}
-          <CountrySelect value={country} onChange={setCountry} className="w-full sm:w-[4.75rem]" />
 
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
-            aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
-            autoComplete="email"
-            // 48px in BOTH tones. `compact` means "no intro", not "small":
-            // the sibling sites shrink the field to 42px for a header pill,
-            // and 42px is under the 44px tap target.
-            // `flex-1` IS BREAKPOINT-PREFIXED, and that is load-bearing.
-            // The band form is `flex-col` on a phone and only becomes a row
-            // further up. `flex-1` is `flex: 1 1 0%`, and flex-basis applies
-            // to the MAIN axis — so in column mode it zeroed the field's
-            // HEIGHT, and the `h-12` beside it lost: the subscribe field
-            // shipped 22.5px tall on a phone, half its size and half the tap
-            // target. In row mode it is still needed, or `w-full` takes the
-            // whole line and pushes the key out. So it applies only from the
-            // width the form actually becomes a row.
-            //
-            // THE PAGE GROUND INSIDE A WHITE CARD — the mockup's
-            // `background:var(--bg)` on a field sitting in a white strip, and
-            // it is what makes the field read as a well cut into the card
-            // rather than as a white rectangle on white.
-            //
-            // `line-strong`, NOT the mockup's `--line`: that hairline is
-            // 1.63:1 on this card and a field is a CONTROL, whose boundary
-            // needs 3:1. #737F7E measures 4.15 there.
-            //
-            // The focus outline is the mockup's own — 2px of the teal, offset
-            // 1px — drawn on each control rather than on the form, because
-            // here the two are separate shapes and a ring around the pair
-            // would enclose the gap between them.
-            className={
-              onBar
-                ? 'h-[46px] w-full min-w-0 sm:flex-1 rounded-xl border border-line-strong bg-cream px-3.5 text-[15px] text-ink placeholder:text-muted focus:outline-2 focus:outline-offset-1 focus:outline-brand'
-                : 'h-[52px] w-full min-w-0 sm:flex-1 rounded-xl border border-line-strong bg-cream px-4 text-[15px] text-ink placeholder:text-muted focus:outline-2 focus:outline-offset-1 focus:outline-brand'
-            }
-          />
+          {/* The country picker sits INSIDE this field, so the field
+              keeps its own border and the picker is not a stray control
+              floating beside it. The wrapper mirrors the width the field
+              carries, so the row lays out exactly as it did. */}
+          <span className="relative flex items-center min-w-0 sm:flex-1">
+            <CountrySelect value={country} onChange={setCountry} />
+            <input
+                        type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
+              aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
+              autoComplete="email"
+              // 48px in BOTH tones. `compact` means "no intro", not "small":
+              // the sibling sites shrink the field to 42px for a header pill,
+              // and 42px is under the 44px tap target.
+              // `flex-1` IS BREAKPOINT-PREFIXED, and that is load-bearing.
+              // The band form is `flex-col` on a phone and only becomes a row
+              // further up. `flex-1` is `flex: 1 1 0%`, and flex-basis applies
+              // to the MAIN axis — so in column mode it zeroed the field's
+              // HEIGHT, and the `h-12` beside it lost: the subscribe field
+              // shipped 22.5px tall on a phone, half its size and half the tap
+              // target. In row mode it is still needed, or `w-full` takes the
+              // whole line and pushes the key out. So it applies only from the
+              // width the form actually becomes a row.
+              //
+              // THE PAGE GROUND INSIDE A WHITE CARD — the mockup's
+              // `background:var(--bg)` on a field sitting in a white strip, and
+              // it is what makes the field read as a well cut into the card
+              // rather than as a white rectangle on white.
+              //
+              // `line-strong`, NOT the mockup's `--line`: that hairline is
+              // 1.63:1 on this card and a field is a CONTROL, whose boundary
+              // needs 3:1. #737F7E measures 4.15 there.
+              //
+              // The focus outline is the mockup's own — 2px of the teal, offset
+              // 1px — drawn on each control rather than on the form, because
+              // here the two are separate shapes and a ring around the pair
+              // would enclose the gap between them.
+              className={
+                onBar
+                  ? 'h-[46px] w-full min-w-0 sm:flex-1 rounded-xl border border-line-strong bg-cream px-3.5 text-[15px] text-ink placeholder:text-muted focus:outline-2 focus:outline-offset-1 focus:outline-brand'
+                  : 'h-[52px] w-full min-w-0 sm:flex-1 rounded-xl border border-line-strong bg-cream px-4 text-[15px] text-ink placeholder:text-muted focus:outline-2 focus:outline-offset-1 focus:outline-brand'
+              }
+              style={{ paddingLeft: PICKER_PAD }}
+            />
+          </span>
           <button
             type="submit"
             disabled={loading}
