@@ -76,7 +76,7 @@ export default function SpecialOfferCard({ offer, logo: logoOverride }: { offer:
              which is what the gradient is there for. */
           <Image
             src={art}
-            alt=""
+            alt={offer.title}
             fill
             sizes="(min-width: 40rem) 380px, 92vw"
             className="object-contain"

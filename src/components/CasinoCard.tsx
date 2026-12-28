@@ -27,7 +27,7 @@ export function Stars({ rating, onDark = false }: { rating: number; onDark?: boo
     <span
       className="inline-flex items-center tracking-[2px] text-[18px] leading-none"
       role="img"
-      aria-label={`${rating} out of 5`}
+      aria-label={`Rated ${rating} out of 5`}
     >
       {Array.from({ length: 5 }, (_, i) => (
         <span key={i} className={i < filled ? on : off} aria-hidden>
@@ -174,7 +174,7 @@ export default function CasinoCard({
               <span className="sr-only">Accepted countries: </span>
               {shownRegions.map((c) => (
                 <span key={c.id} className="inline-flex items-center rounded-full bg-win-bg px-[11px] py-1 text-[13px] font-semibold text-win">
-                  {c.name}
+                  {c.name}<span className="sr-only">, </span>
                 </span>
               ))}
               {extraRegions > 0 && (

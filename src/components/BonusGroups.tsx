@@ -43,12 +43,12 @@ export default function BonusGroups({ sections }: { sections: BonusSection[] }) 
             <h3 id={`bonus-${section.slug}-heading`} className="font-display flex min-w-0 items-center gap-3 text-[22px] text-ink sm:text-[24px]">
               <span className="[overflow-wrap:anywhere]">{section.name}</span>
               <span className="sr-only">
-                {' '}— {section.offers_count} {section.offers_count === 1 ? COPY.bonusCategory.countOne : COPY.bonusCategory.countMany}
+                {' '}— showing {section.offers.length} of {section.offers_count} {section.offers_count === 1 ? COPY.bonusCategory.countOne : COPY.bonusCategory.countMany}
               </span>
               {/* The count pill — the mockup's `.btype .ct`, reused here so the
                   same figure looks the same in both places it appears. */}
               <span aria-hidden className="btype-ct flex-none px-[9px] py-[3px] text-[12.5px] font-bold tabular-nums">
-                {section.offers_count}
+                {section.offers.length} of {section.offers_count}
               </span>
             </h3>
             <Link
